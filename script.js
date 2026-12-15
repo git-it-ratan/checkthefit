@@ -16,7 +16,7 @@ let occasionOptions = document.querySelectorAll('#occasionOptions .occasion-chip
 let uploadOccasionOptions = document.querySelectorAll('#uploadOccasionOptions .occasion-chip')
 let suggestionOccasionOptions = document.querySelectorAll('#suggestionOccasionOptions .occasion-chip')
 let suggestionsGrid = document.getElementById('suggestionsGrid')
-let currentSuggestionOccasion = 'all'
+let currentSuggestionOccasion = 'casual'
 
 let topOptionsEl = document.getElementById("topOptions")
 let bottomOptionsEl = document.getElementById("bottomOptions")
@@ -1323,7 +1323,7 @@ function getSkinToneGroup(hex) {
     const lightTones = ["#fdebd0", "#f5cba7"];
     const mediumTones = ["#d4a574", "#c4a882", "#a0785a"];
     const darkTones = ["#6f4e37", "#3e2723"];
-    
+
     if (lightTones.includes(hex)) return "light";
     if (mediumTones.includes(hex)) return "medium";
     if (darkTones.includes(hex)) return "dark";
@@ -1332,7 +1332,7 @@ function getSkinToneGroup(hex) {
 
 function generateSuggestions() {
     if (!suggestionsGrid) return;
-    
+
     if (!userData.gender) {
         suggestionsGrid.innerHTML = `
             <div class="suggestions-prompt">
@@ -1348,9 +1348,7 @@ function generateSuggestions() {
 
     // Filter templates by gender and occasion
     let filtered = outfitTemplates.filter(t => t.gender === userData.gender);
-    if (currentSuggestionOccasion !== 'all') {
-        filtered = filtered.filter(t => t.occasion === currentSuggestionOccasion);
-    }
+    filtered = filtered.filter(t => t.occasion === currentSuggestionOccasion);
 
     // Limit to top 3 suggestions
     const suggestionsToShow = filtered.slice(0, 3);
@@ -1429,7 +1427,7 @@ function generateSuggestions() {
 
                 <button class="try-fit-btn" onclick="trySuggestedOutfit('${template.top}', '${topHex}', '${template.bottom}', '${bottomHex}', '${template.occasion}')">
                     <span>Try this outfit</span>
-                    <span>→</span>
+                    <span class="right-arrow">→</span>
                 </button>
             </div>
         `;
